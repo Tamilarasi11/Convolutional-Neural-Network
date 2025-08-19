@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Sign Recognition</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: #1a1a1a;
+        color: #fff;
+    }
+    h1 {
+        text-align: center;
+        color: red;
+        font-size: 50px;
+        text-shadow: 2px 2px 8px black;
+        margin-top: 20px;
+    }
+    .container {
+        width: 85%;
+        margin: 40px auto;
+        background-color: #7e57c2aa; /* light violet */
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px #000;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-around;
+        position: relative;
+    }
+    .left-panel, .right-panel {
+        flex: 1;
+        text-align: center;
+    }
+    .middle-panel {
+        flex: 2;
+        text-align: center;
+    }
+    .image-box {
+        width: 400px;
+        height: 300px;
+        margin: 20px auto;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        box-shadow: 0 0 15px #000;
+    }
+    .image-box img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 10px;
+    }
+    .buttons {
+        margin-top: 20px;
+    }
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        font-size: 18px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 0 10px #000;
+        transition: all 0.3s ease;
+    }
+    button:hover {
+        transform: scale(1.1);
+    }
+    #uploadBtn { background-color: #2196F3; color: white; }
+    #identifyBtn { background-color: #4CAF50; color: white; }
+    #quitBtn { background-color: #f44336; color: white; }
+
+    .traffic-light {
+        width: 100px;
+        height: 280px;
+        background: #333;
+        border-radius: 20px;
+        margin: 20px auto;
+        padding: 15px;
+        position: relative;
+        box-shadow: 0 0 15px #000 inset;
+    }
+    .light {
+        width: 60px;
+        height: 60px;
+        margin: 20px auto;
+        border-radius: 50%;
+        background: #555;
+        box-shadow: 0 0 15px #000;
+        transition: all 0.5s ease;
+    }
+    .red.on { background: red; box-shadow: 0 0 40px red; }
+    .yellow.on { background: yellow; box-shadow: 0 0 40px yellow; }
+    .green.on { background: green; box-shadow: 0 0 40px green; }
+
+    .countdown {
+        width: 80px;
+        height: 80px;
+        margin: 20px auto;
+        border-radius: 50%;
+        background-color: #111;
+        color: #fff;
+        font-size: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 15px #000 inset;
+        transition: background 0.5s ease;
+    }
+
+    .sign-name {
+        margin-top: 15px;
+        font-size: 28px;
+        color: #ffeb3b;
+        text-shadow: 2px 2px 6px black;
+    }
+</style>
+</head>
+<body>
+
+<h1>Traffic Sign Recognition</h1>
+
+<div class="container">
+
+    <div class="left-panel">
+        <div class="countdown" id="countdown">5</div>
+        <div class="traffic-light">
+            <div class="light red" id="redLight"></div>
+            <div class="light yellow" id="yellowLight"></div>
+            <div class="light green" id="greenLight"></div>
+        </div>
+    </div>
+
+    <div class="middle-panel">
+        <div class="image-box">
+            <img id="trafficImage" src="" alt="Traffic Sign">
+        </div>
+        <div class="buttons">
+            <button id="uploadBtn">Upload</button>
+            <button id="identifyBtn">Identify</button>
+            <button id="quitBtn">Quit</button>
+        </div>
+        <div class="sign-name" id="signName">Sign Name Here</div>
+    </div>
+
+    <div class="right-panel">
+        <!-- Reserved for future design if needed -->
+    </div>
+
+</div>
+
+<script>
+const images = [
+    {path: 'Meta/11.png', name: 'Cross roads ahead'},
+    {path: 'Meta/18.png', name: 'Danger place'},
+    {path: 'Meta/19.png', name: 'Bend left'},
+    {path: 'Meta/20.png', name: 'Bend right'},
+    {path: 'Meta/21.png', name: 'Zigzag road'},
+    {path: 'Meta/22.png', name: 'Hump or rough road'},
+    {path: 'Meta/23.png', name: 'Slippery road'},
+    {path: 'Meta/24.png', name: 'Narrow road'},
+    {path: 'Meta/25.png', name: 'Man at work'},
+    {path: 'Meta/31.png', name: 'Wild animals ahead'},
+    {path: 'Meta/27.png', name: 'Pedestrian cross'},
+    {path: 'Meta/28.png', name: 'School ahead'},
+    {path: 'Meta/29.png', name: 'Cycling zone'},
+    {path: 'Meta/26.png', name: 'Single ahead or medium speed'},
+    {path: 'Meta/47.png', name: 'Two-way road'}
+];
+
+let currentIndex = 0;
+
+const trafficImage = document.getElementById('trafficImage');
+const signName = document.getElementById('signName');
+const countdownEl = document.getElementById('countdown');
+
+const redLight = document.getElementById('redLight');
+const yellowLight = document.getElementById('yellowLight');
+const greenLight = document.getElementById('greenLight');
+
+function resetLights() {
+    redLight.classList.remove('on');
+    yellowLight.classList.remove('on');
+    greenLight.classList.remove('on');
+}
+
+function startCountdown(callback) {
+    let count = 5;
+    countdownEl.textContent = count;
+    countdownEl.style.backgroundColor = '#111';
+    const interval = setInterval(() => {
+        count--;
+        countdownEl.textContent = count;
+        countdownEl.style.backgroundColor = `rgba(0,0,0,${0.2 + 0.16*(5-count)})`;
+        if (count <= 0) {
+            clearInterval(interval);
+            callback();
+        }
+    }, 1000);
+}
+
+// Upload button: load image & start countdown
+document.getElementById('uploadBtn').addEventListener('click', () => {
+    if(currentIndex >= images.length) return alert('No more images!');
+    resetLights();
+    redLight.classList.add('on');
+    startCountdown(() => {
+        yellowLight.classList.add('on');
+        trafficImage.src = images[currentIndex].path;
+        signName.textContent = '';
+    });
+});
+
+// Identify button: show sign name & green light
+document.getElementById('identifyBtn').addEventListener('click', () => {
+    if(currentIndex >= images.length) return alert('No image uploaded!');
+    greenLight.classList.add('on');
+    signName.textContent = images[currentIndex].name;
+    currentIndex++;
+});
+
+// Quit button: close window
+document.getElementById('quitBtn').addEventListener('click', () => {
+    window.close();
+});
+</script>
+
+</body>
+</html>

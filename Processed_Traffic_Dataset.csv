@@ -1,0 +1,44 @@
+Image_Path,ClassId,Sign_Name
+Output_Images\class_27_0.png,27,Unknown_27
+Output_Images\class_0_1.png,0,Speed Limit 20 km/h
+Output_Images\class_1_2.png,1,Speed Limit 30 km/h
+Output_Images\class_10_3.png,10,Stop Sign
+Output_Images\class_11_4.png,11,Yield
+Output_Images\class_12_5.png,12,No Entry
+Output_Images\class_13_6.png,13,Traffic Signal Ahead
+Output_Images\class_14_7.png,14,Unknown_14
+Output_Images\class_15_8.png,15,Unknown_15
+Output_Images\class_16_9.png,16,Unknown_16
+Output_Images\class_17_10.png,17,Unknown_17
+Output_Images\class_18_11.png,18,Unknown_18
+Output_Images\class_19_12.png,19,Unknown_19
+Output_Images\class_2_13.png,2,Speed Limit 50 km/h
+Output_Images\class_20_14.png,20,Unknown_20
+Output_Images\class_21_15.png,21,Unknown_21
+Output_Images\class_22_16.png,22,Unknown_22
+Output_Images\class_23_17.png,23,Unknown_23
+Output_Images\class_24_18.png,24,Unknown_24
+Output_Images\class_25_19.png,25,Unknown_25
+Output_Images\class_26_20.png,26,Unknown_26
+Output_Images\class_28_21.png,28,Unknown_28
+Output_Images\class_29_22.png,29,Unknown_29
+Output_Images\class_3_23.png,3,Speed Limit 60 km/h
+Output_Images\class_30_24.png,30,Unknown_30
+Output_Images\class_31_25.png,31,Unknown_31
+Output_Images\class_32_26.png,32,Unknown_32
+Output_Images\class_33_27.png,33,Unknown_33
+Output_Images\class_34_28.png,34,Unknown_34
+Output_Images\class_35_29.png,35,Unknown_35
+Output_Images\class_36_30.png,36,Unknown_36
+Output_Images\class_37_31.png,37,Unknown_37
+Output_Images\class_38_32.png,38,Unknown_38
+Output_Images\class_39_33.png,39,Unknown_39
+Output_Images\class_4_34.png,4,Speed Limit 70 km/h
+Output_Images\class_40_35.png,40,Unknown_40
+Output_Images\class_41_36.png,41,Unknown_41
+Output_Images\class_42_37.png,42,Unknown_42
+Output_Images\class_5_38.png,5,Speed Limit 80 km/h
+Output_Images\class_6_39.png,6,End of Speed Limit
+Output_Images\class_7_40.png,7,No Overtaking
+Output_Images\class_8_41.png,8,No Overtaking for Trucks
+Output_Images\class_9_42.png,9,Right-of-Way at Intersection

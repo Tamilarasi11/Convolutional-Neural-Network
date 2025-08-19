@@ -1,0 +1,8 @@
+flask
+pandas
+scikit-learn
+tensorflow
+opencv-python
+pip install -r requirements.txt
+python app.py
+pip install flask pandas scikit-learn pillow
